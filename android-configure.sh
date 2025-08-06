@@ -5,7 +5,15 @@ source android-env @TRIPLE@
 target=@TRIPLE@
 target=${target/x86-/x86_}-linux-android
 
-./configure \
+
+for last; do true; done
+if test -x "${last}/configure"; then
+  config_path="$last"
+else
+  config_path=".."
+fi
+
+${config_path}/configure\
     --host=${target} \
     --target=${target} \
     --build=${CHOST} \
